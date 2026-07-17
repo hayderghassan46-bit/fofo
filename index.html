@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>هديتي الج يا فرح</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Tahoma", sans-serif;
+      background: radial-gradient(circle at top, #0d0d2b, #1a0033, #330066, #660099);
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+    .scene {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #ff4081;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    button:hover { transform: scale(1.1); }
+    .hidden { display: none; }
+    .love-message {
+      padding: 20px;
+      font-size: 22px;
+      line-height: 1.9;
+      max-width: 700px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+    }
+    .final {
+      font-size: 28px;
+      margin-top: 30px;
+      text-shadow: 0 0 15px #ff4081;
+    }
+    .heart-btn {
+      font-size: 40px;
+      background: none;
+      border: none;
+      color: red;
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+    .floating {
+      position: absolute;
+      animation: float 12s linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+    #counter {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #ffd700;
+    }
+    .heartbeat {
+      font-size: 80px;
+      color: red;
+      animation: heartbeat 1s infinite;
+    }
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.3); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- المشهد الأول -->
+  <div class="scene" id="scene1">
+    <h1>عندي هدية الج يا فرح</h1>
+    <button onclick="startGift()">اضغطي هنا</button>
+  </div>
+
+  <!-- المشهد الثاني -->
+  <div class="scene hidden" id="scene2">
+    <audio id="song" src="https://www.image2url.com/r2/default/audio/1783809525621-984fd43d-fe32-460e-aa1b-152083a67301.mp3"></audio>
+    <div class="love-message">
+      <p>فرح، من يوم 12/12/2025 ليهسه، كل لحظة وياج هي عمر جديد.  
+      أحبج حب أكبر من الكلام، حب يخليني أضحك حتى وأنا تعبان.  
+      كل يوم أشوفج بيه، أحس الدنيا صارت أجمل.  
+      ضحكتج هي موسيقى، نظرتج هي أمان، وصوتج هو الحلم اللي ما ينتهي.  
+      أني وياج، ما أحتاج شي ثاني، لأن انتِ كلشي.  
+      أحبج حب يخليني أكتب شعر، وأحلم بمستقبل كله وياج.  
+      أحبج يا فرحتي، وأبقى أحبج للأبد ♥️  
+      وكل نبضة من قلبي، كل نفس، كل لحظة، تكول: أحبج يا فرح، أحبج بلا حدود، أحبج بلا نهاية.</p>
+    </div>
+    <div id="counter"></div>
+    <button onclick="nextScene()">اكملي</button>
+  </div>
+
+  <!-- المشهد الثالث -->
+  <div class="scene hidden" id="scene3">
+    <div class="final">احبج يا فَرحتي الى الأبد<br>من حيدر ♥️</div>
+    <p>اضغطي على القلب ♥️</p>
+    <button class="heart-btn" onclick="showHeartBeat()">♥️</button>
+  </div>
+
+  <!-- المشهد الرابع -->
+  <div class="scene hidden" id="scene4">
+    <div class="heartbeat">♥️</div>
+    <h2>كُل نبضة من هذا القلب يكول : أحبج.</h2>
+  </div>
+
+  <script>
+    function startGift() {
+      document.getElementById("scene1").classList.add("hidden");
+      document.getElementById("scene2").classList.remove("hidden");
+      document.getElementById("song").play();
+      updateCounter();
+      // مؤثرات نجوم وقلوب وورود
+      for(let i=0;i<50;i++){
+        let elem=document.createElement("div");
+        let symbols=["✨","🌹","♥️"];
+        elem.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+        elem.className="floating";
+        elem.style.left=Math.random()*100+"%";
+        elem.style.top=Math.random()*100+"%";
+        elem.style.fontSize=(Math.random()*25+15)+"px";
+        document.body.appendChild(elem);
+      }
+    }
+    function nextScene() {
+      document.getElementById("scene2").classList.add("hidden");
+      document.getElementById("scene3").classList.remove("hidden");
+    }
+    function showHeartBeat() {
+      document.getElementById("scene3").classList.add("hidden");
+      document.getElementById("scene4").classList.remove("hidden");
+    }
+    // عداد الأيام
+    function updateCounter() {
+      const startDate = new Date("2025-12-12");
+      const today = new Date();
+      const diffTime = today - startDate;
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      document.getElementById("counter").innerHTML = 
+        "مرت " + diffDays + " يوم منذ 12/12/2025 💖";
+    }
+  </script>
+</body>
+</html>
